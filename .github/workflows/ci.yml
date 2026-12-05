@@ -38,20 +38,20 @@ jobs:
     steps:
       # v4
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      # v3
-      - uses: github/codeql-action/init@87ef0dc97def48aa960fbf026a2563ee9dbdb470
+      # v4.39.5
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
         with:
           languages: actions
           queries: security-extended
-      # v3
-      - uses: github/codeql-action/analyze@87ef0dc97def48aa960fbf026a2563ee9dbdb470
+      # v4.39.5
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
 
   semgrep:
     if: github.event_name == 'pull_request'
     name: Semgrep OSS
     runs-on: ubuntu-latest
     container:
-      image: semgrep/semgrep:1.182.0
+      image: semgrep/semgrep:1.188.0
     permissions:
       contents: read
       security-events: write
@@ -63,8 +63,8 @@ jobs:
         run: semgrep --config p/default --jobs 1 --sarif --output=semgrep.sarif
       - name: Upload SARIF to GitHub
         if: always() && steps.semgrep.outcome == 'success'
-        # v3
-        uses: github/codeql-action/upload-sarif@87ef0dc97def48aa960fbf026a2563ee9dbdb470
+        # v4.39.5
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
         with:
           sarif_file: semgrep.sarif
           category: semgrep
@@ -82,7 +82,7 @@ jobs:
       # v0.36.0
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
-          version: v0.76.1
+          version: v0.77.0
           scan-type: config
           scan-ref: .
           format: sarif
@@ -91,8 +91,8 @@ jobs:
           exit-code: "0"
       - name: Upload SARIF to code scanning
         if: always() && hashFiles('trivy-results.sarif') != ''
-        # v3
-        uses: github/codeql-action/upload-sarif@87ef0dc97def48aa960fbf026a2563ee9dbdb470
+        # v4.39.5
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
         with:
           sarif_file: trivy-results.sarif
           category: trivy
